@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acefx — Professional Video Editing Services</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="showHome()">
+  <img src="images/logo.png" alt="Acefx Logo" class="logo-img">
+</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" onclick="showHome(); closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="showHome(); closeMenu()">About</a></li>
+        <li><a href="#login" onclick="showHome(); closeMenu()">Login</a></li>
+        <li><a href="#contact" onclick="showHome(); closeMenu()">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-ghost" onclick="openModal('login')">Login</button>
+        <button class="btn-primary" onclick="openModal('signup')">Sign Up</button>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ HOMEPAGE ============ -->
+  <div id="homePage">
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-image"></div>
+      <div class="hero-bg">
+        <div class="hero-orb orb1"></div>
+        <div class="hero-orb orb2"></div>
+        <div class="hero-orb orb3"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Professional<br/>
+          <span class="gradient-text">Video Editing</span><br/>
+          Services
+        </h1>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn-primary large" onclick="scrollToPortfolio()">
+            <i class="fa-solid fa-play"></i> Explore Work
+          </a>
+          <button class="btn-outline large" onclick="handleBookNow()">
+            Book Now <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+        <!-- <div class="hero-stats">
+          <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Projects Done</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Client Satisfaction</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">3yr</span><span class="stat-label">Experience</span></div>
+        </div> -->
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <!-- LEFT -->
+          <div class="vid-card-preview card-left">
+            <div class="vc-thumb"><img src="images/mv1.jpg" alt="Brand Film"></div>
+            <div class="vc-info"><span>Brand Film</span><span class="vc-dur">acefx</span></div>
+          </div>
+          <!-- CENTER -->
+          <div class="vid-card-preview card-center">
+            <div class="vc-thumb"><img src="images/reel1.jpg" alt="Cinematic Reel"></div>
+            <div class="vc-info"><span>Cinematic Reel</span><span class="vc-dur">acefx</span></div>
+          </div>
+          <!-- RIGHT -->
+          <div class="vid-card-preview card-right">
+            <div class="vc-thumb"><img src="images/ad1.jpg" alt="Ad Campaign"></div>
+            <div class="vc-info"><span>Ad Campaign</span><span class="vc-dur">acefx</span></div>
+          </div>
+
+          <div class="floating-tag tag1">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> 4K Ultra HD
+          </div>
+          <div class="floating-tag tag2">
+            <i class="fa-solid fa-clock"></i> Timely Delivery
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span>Scroll to explore</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO SLIDER -->
+    <section class="portfolio-section" id="portfolio">
+      <div class="section-header">
+        <p class="section-eyebrow">Our Portfolio</p>
+        <h2 class="section-title">Featured <span class="gradient-text">Work</span></h2>
+      </div>
+      <div class="carousel-wrapper">
+        <button class="carousel-btn prev" onclick="slideCarousel(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button class="carousel-btn next" onclick="slideCarousel(1)"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories-section" id="categories">
+      <div class="section-header">
+        <p class="section-eyebrow">Browse by Type</p>
+        <h2 class="section-title">Our <span class="gradient-text">Categories</span></h2>
+      </div>
+      <div class="cat-filters" id="catFilters">
+        <button class="cat-filter-btn active" data-filter="all">All</button>
+        <button class="cat-filter-btn" data-filter="movies">Movies</button>
+        <button class="cat-filter-btn" data-filter="webseries">Web Series</button>
+        <button class="cat-filter-btn" data-filter="ads">Company Ads</button>
+        <button class="cat-filter-btn" data-filter="reels">Reels</button>
+        <button class="cat-filter-btn" data-filter="youtube">YouTube</button>
+        <button class="cat-filter-btn" data-filter="corporate">Corporate</button>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="section-eyebrow">Get In Touch</p>
+          <h2 class="section-title">Let's Create<br/><span class="gradient-text">Something Epic</span></h2>
+          <div class="contact-details">
+            <div class="contact-item"><i class="fa-solid fa-envelope"></i> hello@acefx.studio</div>
+            <div class="contact-item"><i class="fa-solid fa-phone"></i> 9345789525</div>
+            <div class="contact-item"><i class="fa-solid fa-location-dot"></i> Mumbai, India</div>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="contact-form-card glass-card">
+          <form id="contactForm" onsubmit="submitContact(event)">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>Service Needed</label>
+              <select>
+                <option>Select a service</option>
+                <option>Cinematic Editing</option>
+                <option>Ad Production</option>
+                <option>Reels &amp; Shorts</option>
+                <option>YouTube Production</option>
+                <option>Corporate Videos</option>
+                <option>Motion Graphics</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea placeholder="Tell us about your project..." rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn-primary large full-width">
+              Send Message <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo" onclick="showHome()">
+  <img src="images/logo.png" alt="Acefx Logo" class="logo-img">
+</a>
+          <p>Transform raw footage into cinematic masterpieces. Premium editing for brands, creators, and filmmakers.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="social-link"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#hero" onclick="showHome()">Home</a>
+          <a href="#about" onclick="showHome()">About</a>
+          <a href="#login" onclick="showHome()">Login</a>
+          <a href="#categories" onclick="showHome()">Categories</a>
+          <a href="#contact" onclick="showHome()">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#">Cinematic Editing</a>
+          <a href="#">Ad Production</a>
+          <a href="#">Reels &amp; Shorts</a>
+          <a href="#">YouTube Videos</a>
+          <a href="#">Motion Graphics</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@acefx.studio">hello@acefx.studio</a>
+          <a href="tel:+919345789525">+91 9345789525</a>
+          <a href="#">Mumbai, India</a>
+          <a href="#">Remote Worldwide</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Acefx Studio. All rights reserved.</span>
+        <span>Privacy Policy · Terms of Service</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ============ CATEGORY PAGE ============ -->
+  <div id="categoryPage" style="display:none;">
+    <div class="cat-page-header">
+      <button class="btn-ghost" onclick="showHome()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <div>
+        <p class="section-eyebrow" id="catPageEyebrow">Category</p>
+        <h2 class="section-title" id="catPageTitle">Loading...</h2>
+      </div>
+    </div>
+    <div class="cat-page-grid" id="catPageGrid"></div>
+  </div>
+
+  <!-- ============ VIDEO DETAIL PAGE ============ -->
+  <div id="detailPage" style="display:none;">
+    <div class="detail-container">
+      <button class="btn-ghost" id="detailBackBtn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <div class="detail-grid">
+        <div class="detail-player">
+          <video id="videoPlayer" controls width="100%" style="border-radius:12px;">
+            <source id="videoSource" src="" type="video/mp4">
+          </video>
+        </div>
+        <div class="detail-info">
+          <span class="detail-type-badge" id="detailType">Type</span>
+          <h2 class="detail-title" id="detailTitle">Title</h2>
+          <p class="detail-desc" id="detailDesc">Description</p>
+          <div class="detail-meta">
+            <div class="meta-item"><i class="fa-solid fa-clock"></i> <span id="detailDuration">Duration</span></div>
+            <div class="meta-item"><i class="fa-solid fa-calendar"></i> <span id="detailDate">Date</span></div>
+            <div class="meta-item"><i class="fa-solid fa-star"></i> <span id="detailRating">Rating</span></div>
+          </div>
+          <div class="detail-actions">
+            <button class="btn-primary large" onclick="handleBookNow()">
+              <i class="fa-solid fa-calendar-check"></i> Book Similar
+            </button>
+            <a href="#contact" class="btn-outline large" onclick="showHome(); scrollToContact()">
+              <i class="fa-solid fa-envelope"></i> Contact Us
+            </a>
+          </div>
+          <div class="detail-tags">
+            <span class="tag-pill">4K</span>
+            <span class="tag-pill">Color Graded</span>
+            <span class="tag-pill">Sound Design</span>
+            <span class="tag-pill">Motion Graphics</span>
+          </div>
+        </div>
+      </div>
+      <!-- Comment section rendered here by JS -->
+    </div>
+  </div>
+
+  <!-- ============ AUTH MODAL ============ -->
+  <div class="modal-overlay" id="authModal" onclick="closeModalOutside(event)">
+    <div class="modal-box glass-card">
+      <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="loginTab" onclick="switchTab('login')">Login</button>
+        <button class="modal-tab" id="signupTab" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <h3 class="modal-title">Welcome Back</h3>
+        <p class="modal-sub">Sign in to your Acefx account</p>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+        </div>
+        <div id="loginError" class="form-error" style="display:none;"></div>
+        <button type="submit" class="btn-primary large full-width">Login</button>
+        <p class="modal-switch">Don't have an account? <a onclick="switchTab('signup')">Sign Up</a></p>
+      </form>
+      <!-- Signup Form -->
+      <form id="signupForm" style="display:none;" onsubmit="handleSignup(event)">
+        <h3 class="modal-title">Create Account</h3>
+        <p class="modal-sub">Join Acefx and start your journey</p>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="John Doe" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signupPassword" placeholder="Min. 6 characters" required minlength="6" />
+        </div>
+        <div id="signupError" class="form-error" style="display:none;"></div>
+        <button type="submit" class="btn-primary large full-width">Create Account</button>
+        <p class="modal-switch">Already have an account? <a onclick="switchTab('login')">Login</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ BOOKING MODAL ============ -->
+  <div class="modal-overlay" id="bookingModal" onclick="closeBookingOutside(event)">
+    <div class="modal-box glass-card">
+      <button class="modal-close" onclick="closeBookingModal()"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="modal-title"><i class="fa-solid fa-calendar-check"></i> Book a Project</h3>
+      <p class="modal-sub">Tell us about your project and we'll get back to you within 24 hours.</p>
+      <form onsubmit="submitBooking(event)">
+        <div class="form-group">
+          <label>Project Name</label>
+          <input type="text" placeholder="e.g. Brand Ad Campaign" required />
+        </div>
+        <div class="form-group">
+          <label>Service Type</label>
+          <select required>
+            <option value="">Select service</option>
+            <option>Cinematic Editing</option>
+            <option>Ad Production</option>
+            <option>Reels &amp; Shorts</option>
+            <option>YouTube Production</option>
+            <option>Corporate Videos</option>
+            <option>Motion Graphics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Deadline</label>
+          <input type="date" required />
+        </div>
+        <div class="form-group">
+          <label>Budget Range</label>
+        </div>
+        <div class="form-group">
+          <label>Project Brief</label>
+          <textarea placeholder="Describe your vision..." rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn-primary large full-width">Submit Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============ WHATSAPP BUTTON ============ -->
+  <a href="https://wa.me/919345789525" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ============ USER INDICATOR ============ -->
+  <div class="user-indicator" id="userIndicator" style="display:none;">
+    <i class="fa-solid fa-user-circle"></i>
+    <span id="userName"></span>
+    <button onclick="logout()" title="Logout"><i class="fa-solid fa-sign-out-alt"></i></button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
